@@ -32,5 +32,5 @@ categories: Privat
 <td>30%</td>
 </tr></table>
 <p>You are dark, love gadgets and have vowed to help the innocent not suffer the pain you have endured.</p>
-<p><img src="http://www.thesuperheroquiz.com/pics/batman.gif" alt="Batman" /></p>
+<p><img src="/img/posts/batman.gif" width="147" height="272" alt="Batman" /></p>
 <p><a href="http://www.thesuperheroquiz.com/">Click here to take the "Which Superhero am I?" quiz...</a></p>
