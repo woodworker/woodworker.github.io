@@ -1,14 +1,23 @@
 # Jede Holzart steht für eine Gruppe von Kategorien (klein geschrieben).
 # Beiträge ohne passende Kategorie landen bei der letzten Holzart.
+# Zu jeder Holzart gehört eine Seite topics/<topic>.html.
+- id: robinie
+  topic: til
+  label: Today I learned
+  categories: [til]
 - id: birke
+  topic: code
   label: Code
   categories: [programmierung, php, development, javascript, mysql, linux, p2ee]
 - id: kirsche
+  topic: hardware
   label: Hardware
   categories: [microcontroller, noflo, palm-pre-webos]
 - id: eiche
+  topic: projects
   label: Projects and conferences
   categories: [projektmanagement, conferences]
 - id: fichte
+  topic: private
   label: Private
   categories: [privat]

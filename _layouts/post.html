@@ -7,7 +7,7 @@ layout: default
         {% include date.html date=page.date %}
         <div>
             <h1>{{ page.title | escape }}</h1>
-            {% if page.categories.size > 0 %}<p class="kind" lang="en">Filed under {{ page.categories | join: ", " }}</p>{% endif %}
+            {% if page.categories.size > 0 %}<p class="kind" lang="en">{% include wood.html post=page %}Filed under <a href="/topics/{{ wood.topic }}.html">{{ page.categories | join: ", " }}</a></p>{% endif %}
         </div>
     </header>
     <div class="prose">

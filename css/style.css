@@ -220,6 +220,7 @@ h3 { font-size: 24px; line-height: 24px; }
 .log { background: 0 0 / 32px 32px no-repeat; }
 .log-birke { background-image: url("/img/birke.png"); }
 .log-eiche { background-image: url("/img/eiche.png"); }
+.log-robinie { background-image: url("/img/robinie.png"); }
 .log-kirsche { background-image: url("/img/kirsche.png"); }
 .log-fichte { background-image: url("/img/fichte.png"); }
 
@@ -274,6 +275,7 @@ h3 { font-size: 24px; line-height: 24px; }
 .beaver { display: block; width: 80px; height: 80px; margin: 0 auto 16px; }
 .kinds { margin: 0; padding: 0; list-style: none; }
 .kinds li { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.kinds [aria-current] { color: inherit; font-weight: 700; text-decoration: none; }
 .kinds .log { flex: none; width: 32px; height: 32px; }
 
 .badges { display: grid; justify-items: center; gap: 12px; }
@@ -353,11 +355,14 @@ h3 { font-size: 24px; line-height: 24px; }
 .newer { margin-left: auto; text-align: right; }
 
 /* Archiv */
-.archive {
+.entry + .archive {
   margin-top: 32px;
   padding-top: 36px;
   background: repeating-linear-gradient(90deg, var(--plank-dark) 0 4px, transparent 4px 8px) 0 0 / 100% 4px no-repeat;
 }
+.topic-head { display: flex; align-items: center; gap: 16px; }
+.topic-head .log { flex: none; width: 64px; height: 64px; background-size: 64px 64px; }
+
 .archive h3 { margin: 24px 0 8px; }
 .archive ul { margin: 0; padding: 0; list-style: none; }
 .archive li {

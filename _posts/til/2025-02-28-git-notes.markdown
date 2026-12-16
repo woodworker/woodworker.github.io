@@ -1,0 +1,23 @@
+---
+layout: post
+title: "Git notes"
+date: 2025-02-28
+categories: til
+tags: [git]
+---
+
+A way to annotate commits after they happened
+
+Example:
+
+```
+$ git notes add -m 'Tested-by: Johannes Sixt <j6t@kdbg.org>' 72a144e2
+$ git show -s 72a144e
+[...]
+    Signed-off-by: Junio C Hamano <gitster@pobox.com>
+
+Notes:
+    Tested-by: Johannes Sixt <j6t@kdbg.org>
+```
+
+Source: <https://git-scm.com/docs/git-notes>
