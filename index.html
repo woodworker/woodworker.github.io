@@ -3,11 +3,28 @@ layout: default
 title: Holzblog
 ---
 
-<div id="home">
-  <h2>Posts</h2>
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li><span class="date">{{ post.date | date_to_string }}</span> &raquo; <a href="{{ post.url }}">{{ post.title }}</a></li>
+<h1 class="sr-only">Posts</h1>
+
+{% for post in site.posts limit:5 %}
+<article class="entry" lang="{{ post.lang | default: 'en' }}">
+    {% include date.html date=post.date %}
+    <div>
+        <h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+        {% assign teaser = post.content | split: "<p>" | slice: 1, 1 | first | split: "</p>" | first %}
+        <p>{{ teaser | strip_html | truncatewords: 40, "…" }}</p>
+    </div>
+</article>
+{% endfor %}
+
+<section class="archive">
+    <h2>Older posts</h2>
+    {% assign years = site.posts | slice: 5, site.posts.size | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in years %}
+    <h3>{{ year.name }}</h3>
+    <ul>
+        {% for post in year.items %}{% include wood.html post=post %}
+        <li><span class="log log-{{ wood.id }}"></span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b" }}</time><a href="{{ post.url }}" lang="{{ post.lang | default: 'en' }}">{{ post.title | escape }}</a></li>
+        {% endfor %}
+    </ul>
     {% endfor %}
-  </ul>
-</div>
+</section>

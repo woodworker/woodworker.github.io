@@ -1,54 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-    <meta name="author" content="Martin Holzhauer"/>
-    <link rel="stylesheet" href="/css/pure-min.css">
-    <link href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet">
-    <link rel="stylesheet" href="/css/syntax.css" type="text/css" media="screen, projection"/>
-    <link rel="stylesheet" href="/css/style.css" type="text/css" media="screen, projection">
-    <link rel="alternate" type="application/rss+xml" title="RSS" href="http://martin.holzhauer.eu/feed.xml" />
-    <title>{{ page.title }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="Martin Holzhauer">
+    <title>{{ page.title | escape }}{% unless page.title == site.name %} | {{ site.name }}{% endunless %}</title>
+    <link rel="icon" href="/img/eiche.png">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml">
+    <script src="/js/daylight.js"></script>
 </head>
 <body>
 
-<div id="content">
-    <section>
+<header class="scene">
+    <div class="wrap">
+        <p class="logo"><a href="/">Holzblog</a></p>
+        <button class="daylight" type="button" hidden></button>
+        <nav class="nav" aria-label="Main menu">
+            <a href="/"{% if page.url == "/" or page.url == "/index.html" %} aria-current="page"{% endif %}>Posts</a>
+            <a href="/about.html"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>About</a>
+        </nav>
+        <img class="block" src="/img/hackklotz.png" width="44" height="44" alt="">
+        {% comment %} Ältester Stamm zuerst: der Stapel wächst von unten nach oben. {% endcomment %}
+        {% assign pile = site.posts | slice: 0, 10 | reverse %}
+        <ul class="pile" aria-label="Wood pile: the ten latest posts">
+            {% for post in pile %}{% include wood.html post=post %}
+            <li><a class="log log-{{ wood.id }}" href="{{ post.url }}"{% if post.url == page.url %} aria-current="page"{% endif %}><span>{{ post.title | escape }}</span></a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</header>
+
+<div class="wrap layout">
+    <main class="box main">
         {{ content }}
-    </section>
+    </main>
 
-
-    <footer>
-        &copy; Martin Holzhauer 2009-2025
-    </footer>
+    <aside class="side">
+        <section class="box">
+            <img class="beaver" src="/img/biber.png" width="20" height="20" alt="">
+            <h2>Martin Holzhauer</h2>
+            <p>PHP Developer since 2000, because i want to get things done</p>
+            <ul class="social">
+                <li><a title="my github profile" href="https://github.com/woodworker">@woodworker on GitHub</a></li>
+                <li><a rel="me" title="my mastodon profile" href="https://indieweb.social/@woodworker">@woodworker on Mastodon</a></li>
+            </ul>
+        </section>
+        <section class="box">
+            <h2>Wood types</h2>
+            <ul class="kinds">
+                {% for kind in site.data.woods %}
+                <li><span class="log log-{{ kind.id }}"></span>{{ kind.label }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        <div class="badges">
+            <a class="badge" href="/feed.xml"><b>RSS</b><span>Subscribe</span></a>
+            <a class="badge" href="https://jekyllrb.com/" style="--badge: #a82424"><b>Built</b><span>with Jekyll</span></a>
+        </div>
+    </aside>
 </div>
 
-<aside>
-    <header>
-        <h1><a href="/">HolzBlog</a></h1>
-    </header>
-    <nav class="mainmenu">
-        <ul>
-            <li><a href="/"><i class="icon-home"></i> Home</a></li>
-            <li><a href="/about.html"><i class="icon-male"></i> About</a></li>
-        </ul>
-    </nav>
-    <nav class="social">
-        <ul>
-            <li><a title="my github profile" href="https://github.com/woodworker"><i class="icon-github"></i> @woodworker</a></li>
-            <li><a rel="me" title="my mastodon profile" href="https://indieweb.social/@woodworker"><i class="icon-user"></i> @woodworker@indieweb.social</a></li>
-        </ul>
-    </nav>
-    <!--
-    <nav class="projects">
-        <h4>Projects</h4>
-        <ul>
-            <li><a href="http://p2ee.github.io/"><i class="icon-github"></i> P2EE</a></li>
-            <li><a href="http://www.gotham-mesh.de">Gotham-Mesh.de</a></li>
-        </ul>
-    </nav>
-    -->
-</aside>
+<footer class="wrap foot">
+    <p class="box">&copy; Martin Holzhauer 2009-{{ site.time | date: "%Y" }}</p>
+</footer>
 
 </body>
 </html>

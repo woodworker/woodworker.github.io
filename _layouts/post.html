@@ -2,16 +2,20 @@
 layout: default
 ---
 
-<article>
-    <h2>{{page.title}}</h2>
-    {{content}}
-
-    <div id="related">
-        <h2>Related Posts</h2>
-        <ul class="posts">
-            {% for post in site.related_posts limit:3 %}
-            <li><span class="date">{{ post.date | date_to_string }}</span> &raquo; <a href="{{ post.url }}">{{ post.title }}</a></li>
-            {% endfor %}
-        </ul>
+<article lang="{{ page.lang | default: 'en' }}">
+    <header class="post-head">
+        {% include date.html date=page.date %}
+        <div>
+            <h1>{{ page.title | escape }}</h1>
+            {% if page.categories.size > 0 %}<p class="kind" lang="en">Filed under {{ page.categories | join: ", " }}</p>{% endif %}
+        </div>
+    </header>
+    <div class="prose">
+        {{ content }}
     </div>
 </article>
+
+<nav class="neighbours" aria-label="More posts">
+    {% if page.previous %}<div><span>Older post</span><a href="{{ page.previous.url }}">{{ page.previous.title | escape }}</a></div>{% endif %}
+    {% if page.next %}<div class="newer"><span>Newer post</span><a href="{{ page.next.url }}">{{ page.next.title | escape }}</a></div>{% endif %}
+</nav>

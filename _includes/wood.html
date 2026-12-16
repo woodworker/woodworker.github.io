@@ -1,0 +1,6 @@
+{%- comment -%} Setzt `wood` auf die Holzart von include.post. {%- endcomment -%}
+{%- assign wood = site.data.woods | last -%}
+{%- assign category = include.post.categories | first | downcase -%}
+{%- for candidate in site.data.woods -%}
+  {%- if candidate.categories contains category -%}{%- assign wood = candidate -%}{%- endif -%}
+{%- endfor -%}
