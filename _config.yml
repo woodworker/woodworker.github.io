@@ -3,3 +3,9 @@ highlighter: rouge
 description: My Personal Blog
 url: http://martin.holzhauer.eu
 timezone: Europe/Berlin
+exclude: [tools]
+
+defaults:
+  # Die alten Textpattern-Beiträge sind auf Deutsch, alles danach auf Englisch.
+  - scope: { path: "_posts/txp_posts", type: posts }
+    values: { lang: de }

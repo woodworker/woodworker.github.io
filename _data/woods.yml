@@ -1,0 +1,14 @@
+# Jede Holzart steht für eine Gruppe von Kategorien (klein geschrieben).
+# Beiträge ohne passende Kategorie landen bei der letzten Holzart.
+- id: birke
+  label: Code
+  categories: [programmierung, php, development, javascript, mysql, linux, p2ee]
+- id: kirsche
+  label: Hardware
+  categories: [microcontroller, noflo, palm-pre-webos]
+- id: eiche
+  label: Projects and conferences
+  categories: [projektmanagement, conferences]
+- id: fichte
+  label: Private
+  categories: [privat]
