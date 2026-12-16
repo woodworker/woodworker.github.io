@@ -18,13 +18,6 @@ title: Holzblog
 
 <section class="archive">
     <h2>Older posts</h2>
-    {% assign years = site.posts | slice: 5, site.posts.size | group_by_exp: "post", "post.date | date: '%Y'" %}
-    {% for year in years %}
-    <h3>{{ year.name }}</h3>
-    <ul>
-        {% for post in year.items %}{% include wood.html post=post %}
-        <li><span class="log log-{{ wood.id }}"></span><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %b" }}</time><a href="{{ post.url }}" lang="{{ post.lang | default: 'en' }}">{{ post.title | escape }}</a></li>
-        {% endfor %}
-    </ul>
-    {% endfor %}
+    {% assign older = site.posts | slice: 5, site.posts.size %}
+    {% include post-list.html posts=older %}
 </section>

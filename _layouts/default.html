@@ -50,7 +50,7 @@
             <h2>Wood types</h2>
             <ul class="kinds">
                 {% for kind in site.data.woods %}
-                <li><span class="log log-{{ kind.id }}"></span>{{ kind.label }}</li>
+                <li><span class="log log-{{ kind.id }}"></span><a href="/topics/{{ kind.topic }}.html"{% if page.topic == kind.topic %} aria-current="page"{% endif %}>{{ kind.label }}</a></li>
                 {% endfor %}
             </ul>
         </section>

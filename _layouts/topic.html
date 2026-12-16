@@ -1,0 +1,19 @@
+---
+layout: default
+---
+
+{% assign posts = "" | split: "" %}
+{% for post in site.posts %}
+    {% include wood.html post=post %}
+    {% if wood.topic == page.topic %}{% assign posts = posts | push: post %}{% endif %}
+{% endfor %}
+{% assign kind = site.data.woods | where: "topic", page.topic | first %}
+
+<div class="topic-head">
+    <span class="log log-{{ kind.id }}"></span>
+    <h1>{{ page.title | escape }}</h1>
+</div>
+
+<section class="archive">
+    {% include post-list.html posts=posts %}
+</section>

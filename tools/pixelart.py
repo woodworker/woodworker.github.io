@@ -258,6 +258,7 @@ if __name__ == "__main__":
     log("birke.png", "#2e3438", "#f4f4ec", "#f7dfa6", "#dcae64", birch_marks=True)
     log("eiche.png", "#2e1b12", "#6e4226", "#e2a75c", "#a86a32")
     log("fichte.png", "#4a1d14", "#b4563a", "#ffd98c", "#e09a4c")
+    log("robinie.png", "#1e2c18", "#5c8a3c", "#dcd68c", "#a09a48")
     log("kirsche.png", "#241c24", "#6a5a62", "#e08a6c", "#a84a3c")
     chopping_block()
     sky_objects()
