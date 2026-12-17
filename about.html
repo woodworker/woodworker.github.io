@@ -6,24 +6,65 @@ title: About Martin Holzhauer
 <div class="prose">
   <h1>About Me</h1>
   <ul>
-    <li>PHP Developer since 2000, because i want to get things done</li>
-    <li>Getting paid for PHP since 2004, because i do get things done</li>
+    <li>Developer since 2000, because i want to get things done</li>
+    <li>Getting paid for it since 2004, because i do get things done</li>
+    <li>Started with PHP, nowadays it's nearly all Python, with some Rust when i get to choose</li>
+    <li>Currently at <a href="https://blog.mayflower.de">Mayflower</a>, mostly building things with LLMs</li>
   </ul>
-  
-  <h2>Stuff i did (incl. stuff you may should not know)</h2>
+  <p>This blog is mostly a place for things i just learned and will have forgotten by next month.</p>
+
+  <h2>Stuff i did (incl. stuff you maybe should not know)</h2>
+
+  <h3>The Python and AI years</h3>
   <ul>
-    <li>created my first OpenSource project in 2003 on SourceForge with CVS - <a href="https://sourceforge.net/projects/firmworx/">FirmWorx</a></li>
-    <li>did build up loadtesting suits based on apache jmeter for websites and apis</li>
-    <li>automated more then one deployment process to be "one click" and reduced deployment fear with these scripts</li>
-    <li>did move a product from "the biggest server at 1und1" to an actuall horizontal scalable system architechture</li>
-    <li>created and extended multiple SOAP APIs, a few still alive'n'kickn today</li>
-    <li>was a contributer to CakePHP 0.10</li>
-    <li>was using Typo3 (back when it was Typo version 3) and was able to write templates in Typoscript</li>
-    <li>did kill a whole frontend cluster with 3 lines of PHP - oopsie, will never happen again, i swear</li>
-    <li>had a few pages build with PHPNuke hosted on tripod</li>
-    <li>once put the ActiveX version of Clippy on a website - sorry for that</li>
-    <li>had a horrible month evalutating MySQL Cluster (NDB) a few weeks after it was put out in the wild</li>
-    <li>went through the process of documenting and refactoring bitmaksed fields with non descriptive names in a database to an actuall usable Entity with getters and setters</li>
-    <li>did implemented new features in a compiled javascript chat application (GWT based), because my employer did not want to pay extra for the source access - i had the matrix view after 3 days, i saw structure in compiled javascript, nobody should ever go through this. NOBODY!!!!11111</li>
+    <li>building a converter that turns RPG code from an AS/400 into Java, with the help of AI agents. RPG stands for Report Program Generator, sadly no dice involved</li>
+    <li>deleted more than 30k lines of PHP from one project, with AI as my shovel. Still some of my best work</li>
+    <li>built a system that reads ID documents with a local AI, because you really don't want to send those to someone else's cloud</li>
+    <li>used AI to translate product labels, to assess damages, and to match bank statements (hello DATEV, my new old friend)</li>
+    <li>built a data import pipeline with Dagster and pgvector, with an MCP server in the mix</li>
+    <li>built an internal chatbot for our own consultants with LangChain</li>
+    <li>got a team of developers started with Python, LLMs and LangChain in two days, then spent three days building something real with them</li>
   </ul>
+
+  <h3>The years in between</h3>
+  <ul>
+    <li>worked on a video streaming app with Python, React and AWS, and a veeeeeery tiny bit of Elixir</li>
+    <li>worked on a grammar checker, including its browser and Office extensions, and learned that every WYSIWYG editor is broken in its own special way</li>
+    <li>pulled a standalone API out of a Drupal project</li>
+    <li>added tracing and dashboards to a PHP application to find out why it did not scale, then swapped the engine that was a big part of the answer</li>
+    <li>built a mobile web app with React, TypeScript, Node and WebSockets</li>
+    <li>went deep hunting for PHP bugs with GDB</li>
+    <li>worked 100% frontend for a while and learned that i miss the backend</li>
+    <li>helped to add a SOAP API onto a COBOL booking system that was connected via cgi-bin (don't ask)</li>
+  </ul>
+
+  <h3>The PHP years</h3>
+  <ul>
+    <li>created my first open source project in 2003 on SourceForge, with CVS: <a href="https://sourceforge.net/projects/firmworx/">FirmWorx</a></li>
+    <li>was a contributor to CakePHP 0.10</li>
+    <li>used Typo3 back when the 3 was the version number, and was able to write templates in TypoScript</li>
+    <li>had a few pages built with PHPNuke, hosted on Tripod</li>
+    <li>moved a product from "the biggest server at 1und1" to an actual horizontally scalable architecture, including screwing the hardware into the datacenter</li>
+    <li>built load testing suites for websites and APIs with Apache JMeter</li>
+    <li>automated more than one deployment down to "one click" and reduced deployment fear with it</li>
+    <li>created and extended multiple SOAP APIs, a few were alive'n'kickin for a very long time</li>
+    <li>turned bitmasked database fields with non-descriptive names into an actually usable entity with getters and setters</li>
+    <li>had a horrible month evaluating MySQL Cluster (NDB) a few weeks after it was let loose in the wild</li>
+    <li>killed a whole frontend cluster with 3 lines of PHP - oopsie, will never happen again, i swear</li>
+    <li>once put the ActiveX version of Clippy on a website - sorry for that</li>
+    <li>implemented new features in a <em>compiled</em> JavaScript chat application (GWT based), because my employer did not want to pay extra for the source. After 3 days i had the matrix view and saw structure in compiled JavaScript. Nobody should ever go through this. NOBODY!!!!11111</li>
+  </ul>
+
+  <h2>Stuff i do when nobody pays me</h2>
+  <ul>
+    <li>write small tools in Rust: <a href="https://github.com/woodworker/aktenfux">aktenfux</a> searches Obsidian notes by their frontmatter, <a href="https://github.com/woodworker/dice_roller">dice_roller</a> rolls dice in the terminal, <a href="https://github.com/woodworker/libtimew">libtimew</a> talks to Timewarrior</li>
+    <li>made a <a href="https://github.com/woodworker/momolator">translator for the Momo language</a> (blblblblb)</li>
+    <li>collected <a href="https://github.com/woodworker/WTF.php">the WTFs of the PHP world</a>, with love</li>
+    <li>solder things, like an <a href="https://github.com/woodworker/BBQ10_Keyboard">I2C controller for the BlackBerry Q10 keyboard</a></li>
+    <li>run NixOS, with a config called <a href="https://github.com/woodworker/nix-zu-sehen">nix-zu-sehen</a></li>
+    <li>3D print, design parts in FreeCAD, build synths, paint T'au and play D&amp;D</li>
+    <li>have a band project called NME, short for NorthernMiddleEast. I did not know about the magazine</li>
+  </ul>
+
+  <p>You can find me on <a href="https://github.com/woodworker">GitHub</a> and <a href="https://indieweb.social/@woodworker">Mastodon</a>.</p>
 </div>
